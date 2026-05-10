@@ -1,0 +1,13 @@
+{
+  "version": "2", "kind": "visman", "id": "visman-coastal",
+  "name": "VisMan Coastal",
+  "description": "Reusable 3D coastal environment components — beach, cliffs, harbor, and reef.",
+  "category": "visman-components", "author": "ask-q-ai",
+  "tags": ["visman", "threejs", "components", "environment", "coastal", "q-visman-environment"],
+  "entry": { "path": "components/coastal.yaml", "type": "visman-components" },
+  "sources": [
+    { "path": "components/coastal.yaml", "type": "visman-components" },
+    { "path": "scenes/coastal-panorama-demo.yaml", "type": "visman-scene" },
+    { "path": "scenes/reef-dive-demo.yaml", "type": "visman-scene" }
+  ]
+}

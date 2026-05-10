@@ -1,0 +1,106 @@
+viewport:
+  width: 960
+  height: 640
+  fit: contain
+  align: center
+
+initial_vm_state:
+  driftTime: 0
+
+camera:
+  position:
+    x: 0
+    y: 4
+    z: 16
+  target:
+    x: 0
+    y: 2
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.5
+    color: 4472090
+  - type: directional
+    position:
+      x: 6
+      y: 14
+      z: 4
+    intensity: 0.9
+    color: 4472090
+
+objects:
+  - id: reef-main
+    from:
+      path: ../components/coastal.yaml
+      name: reef
+    position:
+      x: 0
+      y: 0
+      z: 0
+    bindings:
+      floorColor: "#C8B880"
+      waterColor: "#1A5A8A"
+      coralColor: "#E85A2A"
+      coralSize: 0.7
+
+  - id: caustic-overlay
+    context: canvas
+    type: rectangle
+    position:
+      x: 0
+      y: 0
+    size:
+      width: 960
+      height: 640
+    style:
+      fillStyle: "{{ 'rgba(30, 100, 180, ' + (0.18 + 0.06 * Math.abs(Math.sin(@vm.driftTime * 1.7))) + ')' }}"
+
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 24
+      y: 24
+    size:
+      width: 240
+      height: 48
+    style:
+      fillStyle: "rgba(4, 18, 36, 0.90)"
+      strokeStyle: "#1A6AAA"
+      lineWidth: 2
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 144
+      y: 52
+    anchor: center
+    properties:
+      text: "Reef Dive — Beneath the Surface"
+    style:
+      fillStyle: "#A8E0FF"
+      fontSize: 13
+      fontWeight: "bold"
+
+  - id: drift-driver
+    context: canvas
+    type: rectangle
+    render: false
+    position:
+      x: -9999
+      y: -9999
+    size:
+      width: 1
+      height: 1
+    callbacks:
+      onInterval:
+        seconds: 0.05
+        action: tickDrift
+    actions:
+      tickDrift:
+        stateMutations:
+          - path: "vm.driftTime"
+            operation: add
+            value: 0.05

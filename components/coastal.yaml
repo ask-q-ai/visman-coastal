@@ -1,0 +1,623 @@
+components:
+  beach:
+    context: threejs
+    type: group
+    children:
+      - id: beach-sand
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.25
+          z: 0
+        size:
+          width: 20
+          height: 0.5
+          depth: 14
+        material:
+          color: "{{ sandColor ?? '#E8D5A0' }}"
+          roughness: 0.95
+          metalness: 0.0
+      - id: beach-waterline
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.18
+          z: -5
+        size:
+          width: 20
+          height: 0.15
+          depth: 4
+        material:
+          color: "{{ waterColor ?? '#4AACE8' }}"
+          roughness: 0.1
+          metalness: 0.3
+      - id: beach-wave-0
+        context: threejs
+        type: box
+        position:
+          x: -3
+          y: -0.1
+          z: -3.5
+        size:
+          width: 4
+          height: 0.08
+          depth: 0.6
+        material:
+          color: "#A8D8F8"
+          roughness: 0.05
+          metalness: 0.2
+      - id: beach-wave-1
+        context: threejs
+        type: box
+        position:
+          x: 4
+          y: -0.1
+          z: -3.2
+        size:
+          width: 3.5
+          height: 0.08
+          depth: 0.6
+        material:
+          color: "#B8E0F8"
+          roughness: 0.05
+          metalness: 0.2
+      - id: beach-driftwood-0
+        context: threejs
+        type: cylinder
+        position:
+          x: 2
+          y: 0.04
+          z: 1
+        size:
+          radiusTop: 0.08
+          radiusBottom: 0.1
+          height: 1.8
+        rotation:
+          x: 0
+          y: 0.8
+          z: 1.5708
+        material:
+          color: "#9A8060"
+          roughness: 0.95
+          metalness: 0.0
+      - id: beach-driftwood-1
+        context: threejs
+        type: cylinder
+        position:
+          x: -5
+          y: 0.04
+          z: 2
+        size:
+          radiusTop: 0.07
+          radiusBottom: 0.09
+          height: 1.4
+        rotation:
+          x: 0
+          y: -0.5
+          z: 1.5708
+        material:
+          color: "#8A7050"
+          roughness: 0.95
+          metalness: 0.0
+      - id: beach-rock-0
+        context: threejs
+        type: sphere
+        position:
+          x: -7
+          y: 0.2
+          z: 0
+        size:
+          radius: 0.4
+        material:
+          color: "#9A9888"
+          roughness: 0.9
+          metalness: 0.05
+      - id: beach-rock-1
+        context: threejs
+        type: sphere
+        position:
+          x: 7
+          y: 0.15
+          z: -1
+        size:
+          radius: 0.3
+        material:
+          color: "#8A9890"
+          roughness: 0.9
+          metalness: 0.05
+
+  cliffs:
+    context: threejs
+    type: group
+    children:
+      - id: cliffs-base
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.25
+          z: 0
+        size:
+          width: 20
+          height: 0.5
+          depth: 14
+        material:
+          color: "#8A8070"
+          roughness: 0.95
+          metalness: 0.0
+      - id: cliff-face-main
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 3.0
+          z: -5
+        size:
+          width: 18
+          height: 6.0
+          depth: 2.5
+        material:
+          color: "{{ cliffColor ?? '#7A6855' }}"
+          roughness: 0.92
+          metalness: 0.02
+      - id: cliff-top-cap
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 6.2
+          z: -4.5
+        size:
+          width: 18
+          height: 0.5
+          depth: 3.5
+        material:
+          color: "{{ topColor ?? '#5A8A30' }}"
+          roughness: 0.9
+          metalness: 0.0
+      - id: cliff-outcrop-0
+        context: threejs
+        type: box
+        position:
+          x: -4
+          y: 2.5
+          z: -3.5
+        size:
+          width: 2.5
+          height: 1.2
+          depth: 1.5
+        material:
+          color: "#6A5848"
+          roughness: 0.92
+          metalness: 0.02
+      - id: cliff-outcrop-1
+        context: threejs
+        type: box
+        position:
+          x: 5
+          y: 1.8
+          z: -3.8
+        size:
+          width: 2.0
+          height: 0.9
+          depth: 1.2
+        material:
+          color: "#7A6858"
+          roughness: 0.92
+          metalness: 0.02
+      - id: cliff-outcrop-2
+        context: threejs
+        type: box
+        position:
+          x: -8
+          y: 3.2
+          z: -4.5
+        size:
+          width: 1.8
+          height: 1.5
+          depth: 1.0
+        material:
+          color: "#6A5848"
+          roughness: 0.92
+          metalness: 0.02
+      - id: cliff-rock-base-0
+        context: threejs
+        type: sphere
+        position:
+          x: -6
+          y: 0.4
+          z: -2
+        size:
+          radius: 0.8
+        material:
+          color: "#8A7860"
+          roughness: 0.9
+          metalness: 0.02
+      - id: cliff-rock-base-1
+        context: threejs
+        type: sphere
+        position:
+          x: 6
+          y: 0.3
+          z: -1.5
+        size:
+          radius: 0.6
+        material:
+          color: "#7A6858"
+          roughness: 0.9
+          metalness: 0.02
+
+  harbor:
+    context: threejs
+    type: group
+    children:
+      - id: harbor-water
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.5
+          z: 0
+        size:
+          width: 20
+          height: 0.3
+          depth: 14
+        material:
+          color: "{{ waterColor ?? '#2A6A9A' }}"
+          roughness: 0.08
+          metalness: 0.4
+      - id: harbor-dock-main
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.1
+          z: 3
+        size:
+          width: 8
+          height: 0.2
+          depth: 6
+        material:
+          color: "{{ dockColor ?? '#8A6A40' }}"
+          roughness: 0.9
+          metalness: 0.0
+      - id: harbor-dock-pier
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 0.1
+          z: -1
+        size:
+          width: 1.8
+          height: 0.2
+          depth: 8
+        material:
+          color: "{{ dockColor ?? '#8A6A40' }}"
+          roughness: 0.9
+          metalness: 0.0
+      - id: harbor-post-0
+        context: threejs
+        type: cylinder
+        position:
+          x: -1
+          y: 0.6
+          z: -4.5
+        size:
+          radiusTop: 0.08
+          radiusBottom: 0.1
+          height: 1.2
+        material:
+          color: "#6A5030"
+          roughness: 0.9
+          metalness: 0.0
+      - id: harbor-post-1
+        context: threejs
+        type: cylinder
+        position:
+          x: 1
+          y: 0.6
+          z: -4.5
+        size:
+          radiusTop: 0.08
+          radiusBottom: 0.1
+          height: 1.2
+        material:
+          color: "#6A5030"
+          roughness: 0.9
+          metalness: 0.0
+      - id: harbor-boat-0-hull
+        context: threejs
+        type: box
+        position:
+          x: -4
+          y: 0.0
+          z: -1
+        size:
+          width: 3.0
+          height: 0.5
+          depth: 1.2
+        material:
+          color: "{{ boatColor ?? '#C83030' }}"
+          roughness: 0.7
+          metalness: 0.1
+      - id: harbor-boat-0-cabin
+        context: threejs
+        type: box
+        position:
+          x: -4.3
+          y: 0.55
+          z: -1
+        size:
+          width: 1.2
+          height: 0.5
+          depth: 0.9
+        material:
+          color: "#E8E8D8"
+          roughness: 0.7
+          metalness: 0.1
+      - id: harbor-boat-0-mast
+        context: threejs
+        type: cylinder
+        position:
+          x: -3.5
+          y: 1.2
+          z: -1
+        size:
+          radiusTop: 0.04
+          radiusBottom: 0.05
+          height: 2.0
+        material:
+          color: "#6A5030"
+          roughness: 0.85
+          metalness: 0.0
+      - id: harbor-boat-1-hull
+        context: threejs
+        type: box
+        position:
+          x: 4
+          y: 0.0
+          z: -2
+        size:
+          width: 2.8
+          height: 0.45
+          depth: 1.1
+        material:
+          color: "{{ boatColor ?? '#2050B0' }}"
+          roughness: 0.7
+          metalness: 0.1
+      - id: harbor-boat-1-cabin
+        context: threejs
+        type: box
+        position:
+          x: 3.8
+          y: 0.5
+          z: -2
+        size:
+          width: 1.0
+          height: 0.45
+          depth: 0.85
+        material:
+          color: "#E8E8D8"
+          roughness: 0.7
+          metalness: 0.1
+      - id: harbor-boat-1-mast
+        context: threejs
+        type: cylinder
+        position:
+          x: 4.4
+          y: 1.0
+          z: -2
+        size:
+          radiusTop: 0.04
+          radiusBottom: 0.05
+          height: 1.8
+        material:
+          color: "#6A5030"
+          roughness: 0.85
+          metalness: 0.0
+      - id: harbor-warehouse
+        context: threejs
+        type: box
+        position:
+          x: -3
+          y: 1.2
+          z: 5
+        size:
+          width: 4
+          height: 2.4
+          depth: 3
+        material:
+          color: "#C8A870"
+          roughness: 0.85
+          metalness: 0.0
+      - id: harbor-warehouse-roof
+        context: threejs
+        type: box
+        position:
+          x: -3
+          y: 2.6
+          z: 5
+        size:
+          width: 4.4
+          height: 0.4
+          depth: 3.4
+        material:
+          color: "#A03828"
+          roughness: 0.85
+          metalness: 0.0
+
+  reef:
+    context: threejs
+    type: group
+    children:
+      - id: reef-seafloor
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: -0.25
+          z: 0
+        size:
+          width: 20
+          height: 0.5
+          depth: 14
+        material:
+          color: "{{ floorColor ?? '#C8B880' }}"
+          roughness: 0.95
+          metalness: 0.0
+      - id: reef-water-volume
+        context: threejs
+        type: box
+        position:
+          x: 0
+          y: 3.0
+          z: 0
+        size:
+          width: 20
+          height: 6.0
+          depth: 14
+        material:
+          color: "{{ waterColor ?? '#1A5A8A' }}"
+          roughness: 0.0
+          metalness: 0.1
+      - id: reef-coral-0
+        context: threejs
+        type: sphere
+        position:
+          x: -3
+          y: 0.8
+          z: -1
+        size:
+          radius: "{{ coralSize ?? 0.7 }}"
+        material:
+          color: "{{ coralColor ?? '#E85A2A' }}"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-coral-1
+        context: threejs
+        type: sphere
+        position:
+          x: 2
+          y: 0.6
+          z: 2
+        size:
+          radius: "{{ coralSize ?? 0.5 }}"
+        material:
+          color: "#F08030"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-coral-2
+        context: threejs
+        type: sphere
+        position:
+          x: -6
+          y: 0.7
+          z: 1
+        size:
+          radius: "{{ coralSize ?? 0.6 }}"
+        material:
+          color: "#E82870"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-coral-3
+        context: threejs
+        type: sphere
+        position:
+          x: 5
+          y: 0.5
+          z: -2
+        size:
+          radius: "{{ coralSize ?? 0.55 }}"
+        material:
+          color: "#F0C030"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-coral-branch-0
+        context: threejs
+        type: cylinder
+        position:
+          x: -3
+          y: 1.7
+          z: -1
+        size:
+          radiusTop: 0.06
+          radiusBottom: 0.12
+          height: 1.0
+        material:
+          color: "#E85A2A"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-coral-branch-1
+        context: threejs
+        type: cylinder
+        position:
+          x: 2
+          y: 1.3
+          z: 2
+        size:
+          radiusTop: 0.05
+          radiusBottom: 0.10
+          height: 0.8
+        material:
+          color: "#F08030"
+          roughness: 0.8
+          metalness: 0.0
+      - id: reef-rock-0
+        context: threejs
+        type: sphere
+        position:
+          x: 4
+          y: 0.4
+          z: 3
+        size:
+          radius: 0.9
+        material:
+          color: "#7A8878"
+          roughness: 0.9
+          metalness: 0.05
+      - id: reef-rock-1
+        context: threejs
+        type: sphere
+        position:
+          x: -7
+          y: 0.3
+          z: -2
+        size:
+          radius: 0.7
+        material:
+          color: "#8A9888"
+          roughness: 0.9
+          metalness: 0.05
+      - id: reef-anemone-0
+        context: threejs
+        type: cylinder
+        position:
+          x: 0
+          y: 0.4
+          z: -3
+        size:
+          radiusTop: 0.4
+          radiusBottom: 0.1
+          height: 0.8
+        material:
+          color: "#A030C0"
+          roughness: 0.7
+          metalness: 0.0
+      - id: reef-anemone-1
+        context: threejs
+        type: cylinder
+        position:
+          x: 1
+          y: 0.35
+          z: -3.5
+        size:
+          radiusTop: 0.35
+          radiusBottom: 0.08
+          height: 0.7
+        material:
+          color: "#C038D0"
+          roughness: 0.7
+          metalness: 0.0

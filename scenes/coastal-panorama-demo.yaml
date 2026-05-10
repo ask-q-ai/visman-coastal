@@ -1,0 +1,167 @@
+viewport:
+  width: 1280
+  height: 640
+  fit: contain
+  align: center
+
+initial_vm_state:
+  rotationY: 0
+
+camera:
+  position:
+    x: 0
+    y: 12
+    z: 28
+  target:
+    x: 0
+    y: 1
+    z: 0
+
+lights:
+  - type: ambient
+    intensity: 0.75
+    color: 16777215
+  - type: directional
+    position:
+      x: 10
+      y: 18
+      z: 8
+    intensity: 1.3
+    color: 16763904
+
+objects:
+  - id: scene-root
+    context: threejs
+    type: group
+    rotation:
+      x: 0
+      y: "{{ @vm.rotationY }}"
+      z: 0
+    children:
+      - id: beach-section
+        from:
+          path: ../components/coastal.yaml
+          name: beach
+        position:
+          x: -20
+          y: 0
+          z: 0
+        bindings:
+          sandColor: "#E8D5A0"
+          waterColor: "#4AACE8"
+
+      - id: cliffs-section
+        from:
+          path: ../components/coastal.yaml
+          name: cliffs
+        position:
+          x: 0
+          y: 0
+          z: 0
+        bindings:
+          cliffColor: "#7A6855"
+          topColor: "#5A8A30"
+
+      - id: harbor-section
+        from:
+          path: ../components/coastal.yaml
+          name: harbor
+        position:
+          x: 20
+          y: 0
+          z: 0
+        bindings:
+          waterColor: "#2A6A9A"
+          dockColor: "#8A6A40"
+          boatColor: "#C83030"
+
+  - id: label-beach
+    context: canvas
+    type: text
+    position:
+      x: 213
+      y: 40
+    anchor: center
+    properties:
+      text: "Beach"
+    style:
+      fillStyle: "#F0E8C0"
+      fontSize: 14
+      fontWeight: "bold"
+
+  - id: label-cliffs
+    context: canvas
+    type: text
+    position:
+      x: 640
+      y: 40
+    anchor: center
+    properties:
+      text: "Cliffs"
+    style:
+      fillStyle: "#D8C8A8"
+      fontSize: 14
+      fontWeight: "bold"
+
+  - id: label-harbor
+    context: canvas
+    type: text
+    position:
+      x: 1067
+      y: 40
+    anchor: center
+    properties:
+      text: "Harbor"
+    style:
+      fillStyle: "#B8D8F0"
+      fontSize: 14
+      fontWeight: "bold"
+
+  - id: title-panel
+    context: canvas
+    type: rectangle
+    position:
+      x: 465
+      y: 580
+    size:
+      width: 350
+      height: 44
+    style:
+      fillStyle: "rgba(5, 20, 40, 0.85)"
+      strokeStyle: "#2A6A9A"
+      lineWidth: 2
+
+  - id: title-text
+    context: canvas
+    type: text
+    position:
+      x: 640
+      y: 607
+    anchor: center
+    properties:
+      text: "Coastal Panorama"
+    style:
+      fillStyle: "#D8F0FF"
+      fontSize: 18
+      fontWeight: "bold"
+
+  - id: rotation-driver
+    context: canvas
+    type: rectangle
+    render: false
+    position:
+      x: -9999
+      y: -9999
+    size:
+      width: 1
+      height: 1
+    callbacks:
+      onInterval:
+        seconds: 0.05
+        action: rotateScene
+    actions:
+      rotateScene:
+        stateMutations:
+          - path: "vm.rotationY"
+            operation: add
+            value: 0.002
